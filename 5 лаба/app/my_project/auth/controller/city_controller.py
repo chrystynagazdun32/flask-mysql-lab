@@ -66,3 +66,16 @@ class CityController:
     def split_cities_cursor(self):
         result = self.service.split_cities_cursor()
         return jsonify(result), 200
+
+    def get_avg_driver_metric(self):
+        result = self.service.get_avg_driver_metric()
+        return jsonify(result), 200
+
+    def get_trip_incidents(self):
+        result = self.service.get_trip_incidents()
+        return jsonify(result), 200
+
+    def create_trip_incident(self):
+        data = request.get_json() or {}
+        result = self.service.create_trip_incident(data)
+        return jsonify(result), 201
