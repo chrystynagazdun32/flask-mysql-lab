@@ -50,3 +50,13 @@ class CityService:
 
     def split_cities_cursor(self) -> list[dict]:
         return self.dao.split_cities_cursor()
+
+    def get_avg_driver_metric(self) -> dict:
+        value = self.dao.get_avg_driver_metric()
+        return {"avg_driver_metric": value}
+
+    def get_trip_incidents(self) -> list[dict]:
+        return self.dao.get_trip_incidents()
+
+    def create_trip_incident(self, data: dict) -> dict:
+        return self.dao.create_trip_incident(data)
