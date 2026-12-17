@@ -63,3 +63,15 @@ def get_drivers_summary():
 @city_bp.route("/cities/split-cursor", methods=["POST"])
 def split_cities_cursor():
     return controller.split_cities_cursor()
+
+@city_bp.route("/drivers/avg-metric", methods=["GET"])
+def get_avg_driver_metric():
+    return controller.get_avg_driver_metric()
+
+@city_bp.route("/trip-incidents", methods=["GET"])
+def get_trip_incidents():
+    return controller.get_trip_incidents()
+
+@city_bp.route("/trip-incidents", methods=["POST"])
+def create_trip_incident():
+    return controller.create_trip_incident()
