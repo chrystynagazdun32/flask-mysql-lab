@@ -218,3 +218,45 @@ class CityDAO:
         finally:
             cursor.close()
             conn.close()
+
+def get_avg_driver_metric(self) -> float:
+        conn = self._get_connection()
+        cursor = conn.cursor()
+        try:
+            cursor.execute("SELECT fn_avg_driver_metric()")
+            row = cursor.fetchone()
+            return float(row[0]) if row and row[0] is not None else 0.0
+        finally:
+            cursor.close()
+            conn.close()
+
+    def get_trip_incidents(self) -> list[dict]:
+        conn = self._get_connection()
+        cursor = conn.cursor(dictionary=True)
+        try:
+            cursor.execute("SELECT * FROM trip_incidents ORDER BY id DESC")
+            return cursor.fetchall()
+        finally:
+            cursor.close()
+            conn.close()
+
+    def create_trip_incident(self, data: dict) -> dict:
+        conn = self._get_connection()
+        cursor = conn.cursor()
+        try:
+            cursor.execute(
+                """
+                INSERT INTO trip_incidents (trip_id, incident_type, description)
+                VALUES (%s, %s, %s)
+                """,
+                (
+                    int(data["trip_id"]),
+                    str(data.get("incident_type", "DELAY")),
+                    str(data.get("description", "Додано через API")),
+                ),
+            )
+            conn.commit()
+            return {"message": "Інцидент додано", "id": cursor.lastrowid}
+        finally:
+            cursor.close()
+            conn.close()
